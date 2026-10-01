@@ -1,6 +1,4 @@
 <?php
-session_start();
-session_destroy();
-header("Location: app/pages/login.php");
+header('Location: app/pages/login.php');
 exit;
 ?>
