@@ -1,3 +1,46 @@
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+  const errorMessage = document.getElementById("error-message");
+  const usernameField = document.getElementById("username");
+  const passwordField = document.getElementById("password");
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const username = usernameField.value.trim();
+    const password = passwordField.value.trim();
+
+    if (!username || !password) {
+      errorMessage.textContent = "Enter your username and password.";
+      errorMessage.hidden = false;
+      return;
+    }
+
+    try {
+      const response = await fetch("../../authenticate.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+        body: new URLSearchParams({ username, password }),
+        credentials: "omit",
+      });
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        passwordField.value = "";
+        window.location.href = "dashboard.php";
+        return;
+      }
+
+      errorMessage.textContent = result.message || "The username or password is incorrect.";
+      errorMessage.hidden = false;
+    } catch {
+      errorMessage.textContent = "Login failed. Please try again.";
+      errorMessage.hidden = false;
+    }
+  });
+}
+
 function setActivePage(page) {
   document.querySelectorAll(".nav-item").forEach((link) => {
     link.classList.toggle("active", link.dataset.page === page);
@@ -75,6 +118,8 @@ async function sendFormRequest(form, action, extraData = {}) {
 function resetForm(form) {
   form.reset();
   form.querySelector("[name=id]").value = "";
+  const passwordField = form.querySelector('[name="password"]');
+  if (passwordField) passwordField.required = true;
   form.querySelector("[data-submit-label]").textContent =
     form.dataset.resource === "items" ? "Add item" : "Add employee";
   form.querySelector("[data-cancel-edit]").hidden = true;
@@ -85,12 +130,17 @@ function editRow(row) {
   const form = row.closest(".content-area")?.querySelector(".crud-form");
   if (!form) return;
 
-  form.querySelector("[name=id]").value = row.dataset.id;
-  Object.entries(row.dataset).forEach(([name, value]) => {
+  const values = form.dataset.resource === "items"
+    ? { id: row.dataset.id, item_name: row.dataset.name, price: row.dataset.price, quantity: row.dataset.quantity }
+    : { id: row.dataset.id, name: row.dataset.name, address: row.dataset.address, username: row.dataset.username };
+
+  Object.entries(values).forEach(([name, value]) => {
     const field = form.querySelector(`[name="${name}"]`);
     if (field) field.value = value;
   });
 
+  const passwordField = form.querySelector('[name="password"]');
+  if (passwordField) passwordField.required = false;
   form.querySelector("[data-submit-label]").textContent = "Save changes";
   form.querySelector("[data-cancel-edit]").hidden = false;
   form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -149,4 +199,6 @@ document.addEventListener("submit", async (event) => {
   }
 });
 
-loadPage("home.php");
+if (document.getElementById("main-content")) {
+  loadPage("home.php");
+}

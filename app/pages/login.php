@@ -17,6 +17,6 @@
       <input type="submit" value="Login" />
     </form>
 
-    <script src="../../public/js/login.js?v=4"></script>
+    <script src="../../public/js/app.js?v=1"></script>
   </body>
 </html>

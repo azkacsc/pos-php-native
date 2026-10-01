@@ -28,6 +28,6 @@
       </main>
     </div>
 
-    <script src="../../public/js/dashboard.js?v=4"></script>
+    <script src="../../public/js/app.js?v=1"></script>
   </body>
 </html>

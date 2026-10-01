@@ -1,12 +1,19 @@
+<?php
+require_once __DIR__ . '/../functions.php';
+$connection = require __DIR__ . '/../config/database.php';
+$items = getItems($connection);
+mysqli_close($connection);
+?>
+
 <h2>Items</h2>
 
 <form class="crud-form" data-resource="items">
     <input type="hidden" name="id">
     <label class="form-field">Item name
-        <input type="text" name="item_name" maxlength="100" required>
+        <input type="text" name="item_name" maxlength="60" required>
     </label>
     <label class="form-field">Price
-        <input type="number" name="price" min="0" step="0.01" required>
+        <input type="number" name="price" min="0" step="1" required>
     </label>
     <label class="form-field">Stock
         <input type="number" name="quantity" min="0" step="1" required>
@@ -30,27 +37,27 @@
       </tr>
     </thead>
     <tbody>
-      <?php
-      $connection = require __DIR__ . '/../config/database.php';
-
-      $result = mysqli_query($connection, "SELECT * FROM items");
-
-      if ($result && mysqli_num_rows($result) > 0) {
-          while ($row = mysqli_fetch_assoc($result)) {
-              echo "<tr data-id='" . htmlspecialchars($row['id_item']) . "' data-name='" . htmlspecialchars($row['item_name'], ENT_QUOTES) . "' data-price='" . htmlspecialchars($row['price']) . "' data-quantity='" . htmlspecialchars($row['quantity']) . "'>";
-              echo "<td>" . htmlspecialchars($row['id']) . "</td>";
-              echo "<td>" . htmlspecialchars($row['item_name']) . "</td>";
-              echo "<td>" . htmlspecialchars($row['price']) . "</td>";
-              echo "<td>" . htmlspecialchars($row['quantity']) . "</td>";
-              echo "<td><button type='button' class='settings-button' data-edit-row>Edit</button> <button type='button' class='settings-button button-danger' data-delete-id='" . htmlspecialchars($row['id_item']) . "'>Delete</button></td>";
-              echo "</tr>";
-          }
-      } else {
-          echo "<tr><td colspan='5'>No items found</td></tr>";
-      }
-
-      if ($connection) mysqli_close($connection);
-      ?>
+            <?php if ($items): ?>
+                <?php foreach ($items as $item): ?>
+                    <tr
+                        data-id="<?= htmlspecialchars((string) $item['id'], ENT_QUOTES, 'UTF-8') ?>"
+                        data-name="<?= htmlspecialchars($item['item_name'], ENT_QUOTES, 'UTF-8') ?>"
+                        data-price="<?= htmlspecialchars((string) $item['price'], ENT_QUOTES, 'UTF-8') ?>"
+                        data-quantity="<?= htmlspecialchars((string) $item['quantity'], ENT_QUOTES, 'UTF-8') ?>"
+                    >
+                        <td><?= htmlspecialchars((string) $item['id'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($item['item_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string) $item['price'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string) $item['quantity'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <button type="button" class="settings-button" data-edit-row>Edit</button>
+                            <button type="button" class="settings-button button-danger" data-delete-id="<?= htmlspecialchars((string) $item['id'], ENT_QUOTES, 'UTF-8') ?>">Delete</button>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr><td colspan="5">No items found</td></tr>
+            <?php endif; ?>
     </tbody>
 </table>
 </div>
