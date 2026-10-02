@@ -45,12 +45,12 @@ mysqli_close($connection);
                     <tr
                         data-id="<?= htmlspecialchars((string) $employee['nip'], ENT_QUOTES, 'UTF-8') ?>"
                         data-name="<?= htmlspecialchars($employee['name'], ENT_QUOTES, 'UTF-8') ?>"
-                        data-address="<?= htmlspecialchars($employee['addrees'], ENT_QUOTES, 'UTF-8') ?>"
+                        data-address="<?= htmlspecialchars($employee['address'], ENT_QUOTES, 'UTF-8') ?>"
                         data-username="<?= htmlspecialchars($employee['username'], ENT_QUOTES, 'UTF-8') ?>"
                     >
                         <td><?= htmlspecialchars((string) $employee['nip'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($employee['name'], ENT_QUOTES, 'UTF-8') ?></td>
-                        <td><?= htmlspecialchars($employee['addrees'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars($employee['address'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($employee['username'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td>
                             <button type="button" class="settings-button" data-edit-row>Edit</button>

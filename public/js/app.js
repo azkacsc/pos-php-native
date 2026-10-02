@@ -86,6 +86,14 @@ function validateForm(form, data) {
     }
   }
 
+  if (form.dataset.resource === "transactions") {
+    for (const field of ["price", "qty", "total_price"]) {
+      if (!Number.isInteger(Number(data[field])) || Number(data[field]) < 0) {
+        return `${field.replace("_", " ")} must be a whole number of zero or more.`;
+      }
+    }
+  }
+
   if (form.dataset.resource === "employees" && data.username.trim().length < 3) {
     return "Username must be at least 3 characters.";
   }
@@ -118,10 +126,13 @@ async function sendFormRequest(form, action, extraData = {}) {
 function resetForm(form) {
   form.reset();
   form.querySelector("[name=id]").value = "";
+  const transactionIdField = form.querySelector('[name="id_transaction"]');
+  if (transactionIdField) transactionIdField.readOnly = false;
   const passwordField = form.querySelector('[name="password"]');
   if (passwordField) passwordField.required = true;
   form.querySelector("[data-submit-label]").textContent =
-    form.dataset.resource === "items" ? "Add item" : "Add employee";
+    form.dataset.resource === "items" ? "Add item"
+      : form.dataset.resource === "transactions" ? "Add transaction" : "Add employee";
   form.querySelector("[data-cancel-edit]").hidden = true;
   form.querySelector(".crud-message").textContent = "";
 }
@@ -130,15 +141,30 @@ function editRow(row) {
   const form = row.closest(".content-area")?.querySelector(".crud-form");
   if (!form) return;
 
-  const values = form.dataset.resource === "items"
-    ? { id: row.dataset.id, item_name: row.dataset.name, price: row.dataset.price, quantity: row.dataset.quantity }
-    : { id: row.dataset.id, name: row.dataset.name, address: row.dataset.address, username: row.dataset.username };
+  let values;
+  if (form.dataset.resource === "items") {
+    values = { id: row.dataset.id, item_name: row.dataset.name, price: row.dataset.price, quantity: row.dataset.quantity };
+  } else if (form.dataset.resource === "transactions") {
+    values = {
+      id: row.dataset.id,
+      id_transaction: row.dataset.idTransaction,
+      id_item: row.dataset.idItem,
+      price: row.dataset.price,
+      qty: row.dataset.qty,
+      total_price: row.dataset.totalPrice,
+      nip: row.dataset.nip,
+    };
+  } else {
+    values = { id: row.dataset.id, name: row.dataset.name, address: row.dataset.address, username: row.dataset.username };
+  }
 
   Object.entries(values).forEach(([name, value]) => {
     const field = form.querySelector(`[name="${name}"]`);
     if (field) field.value = value;
   });
 
+  const transactionIdField = form.querySelector('[name="id_transaction"]');
+  if (transactionIdField) transactionIdField.readOnly = true;
   const passwordField = form.querySelector('[name="password"]');
   if (passwordField) passwordField.required = false;
   form.querySelector("[data-submit-label]").textContent = "Save changes";

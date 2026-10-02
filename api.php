@@ -21,7 +21,9 @@ try {
 } catch (mysqli_sql_exception $error) {
 	error_log($error->getMessage());
 	http_response_code($error->getCode() === 1062 ? 409 : 500);
-	$message = $error->getCode() === 1062 ? 'This item name already exists.' : 'Could not save the record.';
+		$message = $error->getCode() === 1062
+			? ($resource === 'transactions' ? 'This transaction ID already exists.' : 'This record already exists.')
+			: 'Could not save the record.';
 	echo json_encode(['success' => false, 'message' => $message]);
 } finally {
 	mysqli_close($connection);

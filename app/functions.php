@@ -12,13 +12,13 @@ function isValidLogin(string $username, string $password): bool
 
 function getItems(mysqli $connection): array
 {
-    $result = mysqli_query($connection, 'SELECT id, item_name, price, quantity FROM items ORDER BY id DESC');
+    $result = mysqli_query($connection, 'SELECT id_item, item_name, price, quantity FROM items ORDER BY id_item DESC');
     return mysqli_fetch_all($result, MYSQLI_ASSOC);
 }
 
 function getEmployees(mysqli $connection): array
 {
-    $result = mysqli_query($connection, 'SELECT nip, name, addrees, username FROM employees ORDER BY nip DESC');
+    $result = mysqli_query($connection, 'SELECT nip, name, address, username FROM employees ORDER BY nip DESC');
     return mysqli_fetch_all($result, MYSQLI_ASSOC);
 }
 
@@ -90,7 +90,7 @@ function addEmployee(mysqli $connection, array $data): void
     $address = requireText($data, 'address');
     $username = requireText($data, 'username');
     $password = requireText($data, 'password');
-    $statement = mysqli_prepare($connection, 'INSERT INTO employees (name, addrees, username, password) VALUES (?, ?, ?, ?)');
+    $statement = mysqli_prepare($connection, 'INSERT INTO employees (name, address, username, password) VALUES (?, ?, ?, ?)');
     mysqli_stmt_bind_param($statement, 'ssss', $name, $address, $username, $password);
     mysqli_stmt_execute($statement);
     mysqli_stmt_close($statement);
@@ -125,6 +125,53 @@ function deleteEmployee(mysqli $connection, array $data): void
     mysqli_stmt_close($statement);
 }
 
+function addTransaction(mysqli $connection, array $data): void
+{
+    $id = requireText($data, 'id_transaction');
+    $itemId = requireText($data, 'id_item');
+    $price = requireNumber($data, 'price');
+    $quantity = requireNumber($data, 'qty');
+    $totalPrice = requireNumber($data, 'total_price');
+    $nip = requireText($data, 'nip');
+
+    if (strlen($id) > 10 || strlen($itemId) > 10 || strlen($nip) > 10) {
+        throw new InvalidArgumentException('Transaction, item, and employee IDs must be 10 characters or fewer.');
+    }
+
+    $statement = mysqli_prepare($connection, 'INSERT INTO transactions (id_transaction, id_item, price, qty, total_price, nip) VALUES (?, ?, ?, ?, ?, ?)');
+    mysqli_stmt_bind_param($statement, 'ssiiis', $id, $itemId, $price, $quantity, $totalPrice, $nip);
+    mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+}
+
+function updateTransaction(mysqli $connection, array $data): void
+{
+    $id = requireText($data, 'id');
+    $itemId = requireText($data, 'id_item');
+    $price = requireNumber($data, 'price');
+    $quantity = requireNumber($data, 'qty');
+    $totalPrice = requireNumber($data, 'total_price');
+    $nip = requireText($data, 'nip');
+
+    if (strlen($id) > 10 || strlen($itemId) > 10 || strlen($nip) > 10) {
+        throw new InvalidArgumentException('Transaction, item, and employee IDs must be 10 characters or fewer.');
+    }
+
+    $statement = mysqli_prepare($connection, 'UPDATE transactions SET id_item = ?, price = ?, qty = ?, total_price = ?, nip = ? WHERE id_transaction = ?');
+    mysqli_stmt_bind_param($statement, 'siiiss', $itemId, $price, $quantity, $totalPrice, $nip, $id);
+    mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+}
+
+function deleteTransaction(mysqli $connection, array $data): void
+{
+    $id = requireText($data, 'id');
+    $statement = mysqli_prepare($connection, 'DELETE FROM transactions WHERE id_transaction = ?');
+    mysqli_stmt_bind_param($statement, 's', $id);
+    mysqli_stmt_execute($statement);
+    mysqli_stmt_close($statement);
+}
+
 function handleCrudRequest(mysqli $connection, string $resource, string $action, array $data): void
 {
     if ($resource === 'items') {
@@ -140,6 +187,14 @@ function handleCrudRequest(mysqli $connection, string $resource, string $action,
         elseif ($action === 'update') updateEmployee($connection, $data);
         elseif ($action === 'delete') deleteEmployee($connection, $data);
         else throw new InvalidArgumentException('Unsupported employee action.');
+        return;
+    }
+
+    if ($resource === 'transactions') {
+        if ($action === 'create') addTransaction($connection, $data);
+        elseif ($action === 'update') updateTransaction($connection, $data);
+        elseif ($action === 'delete') deleteTransaction($connection, $data);
+        else throw new InvalidArgumentException('Unsupported transaction action.');
         return;
     }
 

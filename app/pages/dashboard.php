@@ -14,6 +14,7 @@
           <a href="#" class="nav-item active" data-page="home.php">Home</a>
           <a href="#" class="nav-item" data-page="items.php">Items</a>
           <a href="#" class="nav-item" data-page="employees.php">Employees</a>
+          <a href="#" class="nav-item" data-page="transactions.php">Transactions</a>
         </nav>
 
         <a class="logout-btn" href="../../logout.php">Logout</a>

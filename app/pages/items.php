@@ -40,18 +40,18 @@ mysqli_close($connection);
             <?php if ($items): ?>
                 <?php foreach ($items as $item): ?>
                     <tr
-                        data-id="<?= htmlspecialchars((string) $item['id'], ENT_QUOTES, 'UTF-8') ?>"
+                        data-id="<?= htmlspecialchars((string) $item['id_item'], ENT_QUOTES, 'UTF-8') ?>"
                         data-name="<?= htmlspecialchars($item['item_name'], ENT_QUOTES, 'UTF-8') ?>"
                         data-price="<?= htmlspecialchars((string) $item['price'], ENT_QUOTES, 'UTF-8') ?>"
                         data-quantity="<?= htmlspecialchars((string) $item['quantity'], ENT_QUOTES, 'UTF-8') ?>"
                     >
-                        <td><?= htmlspecialchars((string) $item['id'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string) $item['id_item'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars($item['item_name'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars((string) $item['price'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td><?= htmlspecialchars((string) $item['quantity'], ENT_QUOTES, 'UTF-8') ?></td>
                         <td>
                             <button type="button" class="settings-button" data-edit-row>Edit</button>
-                            <button type="button" class="settings-button button-danger" data-delete-id="<?= htmlspecialchars((string) $item['id'], ENT_QUOTES, 'UTF-8') ?>">Delete</button>
+                            <button type="button" class="settings-button button-danger" data-delete-id="<?= htmlspecialchars((string) $item['id_item'], ENT_QUOTES, 'UTF-8') ?>">Delete</button>
                         </td>
                     </tr>
                 <?php endforeach; ?>
