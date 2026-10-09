@@ -1,0 +1,110 @@
+:root {
+  --bg: #f3f6f9;
+  --card: rgba(255, 255, 255, 0.94);
+  --card-border: #e1e8ef;
+  --text: #263548;
+  --muted: #7b8796;
+  --input: #f8fafc;
+  --shadow: 0 14px 30px rgba(57, 78, 99, 0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.login-page {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(145deg, #f8fafc 0%, var(--bg) 58%, #edf3f7 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text);
+}
+
+.login-form {
+  width: min(92vw, 430px);
+  padding: 32px 28px 24px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: clamp(1.7rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #dce5ed;
+  border-radius: 10px;
+  background: var(--input);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+  border-color: #9bb9d2;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(155, 185, 210, 0.2);
+}
+
+.login-form input[type="submit"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #526b82;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 16px rgba(57, 78, 99, 0.14);
+}
+
+.login-form input[type="submit"]:hover {
+  transform: translateY(-1px);
+  background: #405a73;
+  box-shadow: 0 10px 20px rgba(57, 78, 99, 0.16);
+}
+
+.login-form input[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.login-form #error-message {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.login-form #error-message[hidden],
+.login-form[hidden],
+.app-shell[hidden] {
+  display: none;
+}
