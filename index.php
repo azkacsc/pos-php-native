@@ -1,4 +1,4 @@
 <?php
-header('Location: view/layout/dashboard.php');
+header('Location: resources/views/layout/dashboard.php');
 exit;
 ?>
