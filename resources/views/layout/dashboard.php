@@ -1,43 +1,31 @@
 <?php
-include "../../../app/config/database.php";
-
-// tentukan halaman
-$page = $_GET['page'] ?? 'items';
-if (!in_array($page, ['items', 'employees'])) $page = 'items';
-
-$activePage = $page;
-$pageTitle = $page === 'employees' ? 'Data Employees' : 'Data Items';
-
-// CONTROLLER LOGIC: ambil data untuk mode update (GET)
-// ini pindahan dari items.php / employees.php biar view bersih
-$item_edit = null;
-$emp_edit = null;
-
-if (isset($_GET['update']) && $page === 'items') {
-    $id = $_GET['update'];
-    $res = mysqli_query($koneksi, "SELECT * FROM items WHERE id_item='$id'");
-    $item_edit = mysqli_fetch_assoc($res);
+// default kalau dashboard.php dibuka langsung tanpa lewat index.php
+if (!isset($page)) {
+    $page = $_GET['page'] ?? 'items';
 }
+$activePage = $activePage ?? $page;
+$pageTitle = $pageTitle ?? ($page === 'employees' ? 'Data Employees' : 'Data Items');
 
-if (isset($_GET['update']) && $page === 'employees') {
-    $id = $_GET['update'];
-    $res = mysqli_query($koneksi, "SELECT * FROM employees WHERE nip='$id'");
-    $emp_edit = mysqli_fetch_assoc($res);
-}
+// alamat folder project di browser, dihitung otomatis
+// http://localhost/azka/  -> $base = "/azka"
+// http://localhost:8800/  -> $base = ""   (docroot langsung ke folder azka)
+$docRoot = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+$appRoot = str_replace('\\', '/', dirname(__DIR__, 3));
+$base = str_replace($docRoot, '', $appRoot);
 ?>
 <!DOCTYPE html>
 <html>
 <head>
     <title><?= $pageTitle ?></title>
-    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="<?= $base ?>/resources/css/dashboard.css">
 </head>
 <body>
     <div class="app-shell">
         <aside class="sidebar">
             <div class="brand">Dashboard</div>
             <nav class="nav-menu">
-                <a href="dashboard.php?page=items" class="nav-item <?= $activePage === 'items' ? 'active' : '' ?>">Items</a>
-                <a href="dashboard.php?page=employees" class="nav-item <?= $activePage === 'employees' ? 'active' : '' ?>">Employees</a>
+                <a href="<?= $base ?>/index.php?page=items" class="nav-item <?= $activePage === 'items' ? 'active' : '' ?>">Items</a>
+                <a href="<?= $base ?>/index.php?page=employees" class="nav-item <?= $activePage === 'employees' ? 'active' : '' ?>">Employees</a>
             </nav>
         </aside>
         <main class="main-panel">
@@ -46,8 +34,8 @@ if (isset($_GET['update']) && $page === 'employees') {
             </header>
             <section class="content-area">
                 <?php
-                if ($page === 'employees') include "../employees.php";
-                else include "../items.php";
+                if ($page === 'employees') include __DIR__ . "/../employees.php";
+                else include __DIR__ . "/../items.php";
                 ?>
             </section>
         </main>

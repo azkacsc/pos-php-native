@@ -1,4 +1,2 @@
-<?php
-header('Location: resources/views/layout/dashboard.php');
-exit;
-?>
+<?php 
+include __DIR__ . '/routes/web.php';

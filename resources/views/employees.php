@@ -1,3 +1,15 @@
+<?php
+include __DIR__ . "/../../app/config/database.php";
+
+$emp_edit = null;
+
+if (isset($_GET['update']) && $page === 'employees') {
+    $id = $_GET['update'];
+    $res = mysqli_query($koneksi, "SELECT * FROM employees WHERE nip='$id'");
+    $emp_edit = mysqli_fetch_assoc($res);
+}
+?>
+
 <h2>Form Input Employee</h2>
 <form method="POST" action="/azka/app/controllers/EmployeeController.php" class="crud-form">
     <?php if ($emp_edit): ?>
@@ -18,7 +30,7 @@
     <div class="form-actions">
         <?php if ($emp_edit): ?>
             <button type="submit" name="update" class="settings-button">Update</button>
-            <a href="dashboard.php?page=employees" class="settings-button" style="text-decoration:none;text-align:center;line-height:36px">Batal</a>
+            <a href="<?= $base ?>/index.php?page=employees" class="settings-button" style="text-decoration:none;text-align:center;line-height:36px">Batal</a>
         <?php else: ?>
             <button type="submit" name="tambah" class="settings-button">Tambah</button>
         <?php endif; ?>
@@ -43,8 +55,8 @@
             <td><?php echo $row['address']; ?></td>
             <td><?php echo $row['username']; ?></td>
             <td>
-                <a href="dashboard.php?page=employees&update=<?php echo $row['nip']; ?>" class="settings-button">Edit</a>
-                <a href="/azka/app/controllers/EmployeeController.php?hapus=<?php echo $row['nip']; ?>" class="settings-button button-danger" style="text-decoration:none" onclick="return confirm('Hapus?')">Hapus</a>
+                <a href="<?= $base ?>/index.php?page=employees&update=<?php echo $row['nip']; ?>" class="settings-button">Edit</a>
+                <a href="<?= $base ?>/app/controllers/EmployeeController.php?hapus=<?php echo $row['nip']; ?>" class="settings-button button-danger" style="text-decoration:none" onclick="return confirm('Hapus?')">Hapus</a>
             </td>
         </tr>
         <?php
