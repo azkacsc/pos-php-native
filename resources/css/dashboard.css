@@ -169,7 +169,8 @@ input {
   font-size: 0.82rem;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   width: 100%;
   min-width: 0;
   height: 40px;
@@ -180,9 +181,15 @@ input {
   color: var(--text);
 }
 
-.form-field input:focus {
+.form-field input:focus,
+.form-field select:focus {
   border-color: var(--accent);
   outline: 2px solid var(--accent-soft);
+}
+
+.form-field input:disabled {
+  background: var(--surface-muted);
+  color: var(--muted);
 }
 
 .form-actions {

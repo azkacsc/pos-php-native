@@ -1,6 +1,10 @@
 <?php
 $page = $_GET['page'] ?? 'items';
-if (!in_array($page, ['items','employees'])) $page = 'items';
+if (!in_array($page, ['items','employees','transactions'])) $page = 'items';
 $activePage = $page;
-$pageTitle = $page === 'employees' ? 'Data Employees' : 'Data Items';
+$pageTitle = [
+    'items' => 'Data Items',
+    'employees' => 'Data Employees',
+    'transactions' => 'Data Transactions',
+][$page];
 include __DIR__ . '/../resources/views/layout/dashboard.php';
